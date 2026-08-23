@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Student Notes</title>
+</head>
+
+<body>
+
+    <h1>Student Notes</h1>
+
+    {% if user.is_authenticated %}
+        <p>Logged in as: {{ user.username }}</p>
+        <form method="post" action="/logout/">
+            {% csrf_token %}
+            <button type="submit">Logout</button>
+        </form>
+    {% else %}
+        <a href="/login/">Login</a>
+        <a href="/register/">Create a new account</a>
+    {% endif %}
+
+    <p>Welcome to Student Notes!</p>
+
+
+    <h2>Search</h2>
+
+    <form method="get" action="/">
+        <input type="text" name="q" placeholder="Search notes">
+        <button type="submit">Search</button>
+    </form>
+
+    <h2>Notes</h2>
+
+    {% for note in notes %}
+        <div>
+            <h3>{{ note.title }}</h3>
+            <p>{{ note.content }}</p>
+            <small>Owner: {{ note.owner.username }}</small>
+        </div>
+
+        <hr>
+    {% empty %}
+        <p>No notes yet.</p>
+    {% endfor %}
+
+</body>
+</html>
