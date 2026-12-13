@@ -78,6 +78,3 @@ Every flaw can be found by searching the code for its label, e.g. `FLAW 1`. The 
 
 All screenshots are in the `screenshots/` directory and are named `flaw-N-before-1.png` and `flaw-N-after-1.png`.
 
-## Disclaimer
-
-This application is intentionally vulnerable and made for educational purposes only. Do not deploy it.
