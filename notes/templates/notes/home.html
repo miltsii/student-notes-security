@@ -29,11 +29,24 @@
         <button type="submit">Search</button>
     </form>
 
+
+    <h2>Add note</h2>
+
+    <form method="post" action="/add/">
+        {# FLAW 5 (CSRF) - VULNERABLE: no token in this form, view uses @csrf_exempt #}
+        {# FIX: remove the comment markers from the next line (and remove @csrf_exempt in views.py) #}
+        {% csrf_token %}
+        <input type="text" name="title" placeholder="Title">
+        <input type="text" name="content" placeholder="Content">
+        <button type="submit">Add</button>
+    </form>
+
+
     <h2>Notes</h2>
 
     {% for note in notes %}
         <div>
-            <h3>{{ note.title }}</h3>
+            <h3><a href="/note/{{ note.id }}/">{{ note.title }}</a></h3>
             <p>{{ note.content }}</p>
             <small>Owner: {{ note.owner.username }}</small>
         </div>

@@ -17,6 +17,7 @@ Including another URLconf
 from django.contrib import admin
 from django.contrib.auth import views as auth_views
 from django.urls import path
+from notes import views
 
 from notes.views import home, register, debug_error
 
@@ -47,5 +48,11 @@ urlpatterns = [
         debug_error,
         name="debug_error",
     ),
+
+    path("note/<int:note_id>/", views.note_detail, name="note_detail"
+    ),
+
+    path("add/", views.add_note, name="add_note"
+    ), 
 
 ]
